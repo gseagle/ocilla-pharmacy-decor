@@ -1,0 +1,49 @@
+# The "add an item" form that staff see at app.pagescms.org.
+media:
+  name: photos
+  label: Photos
+  input: photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp, heic, heif]
+  rename: random
+
+content:
+  - name: items
+    label: Home Décor items
+    type: collection
+    path: items
+    format: json
+    filename: '{year}{month}{day}-{hour}{minute}{second}-{primary}.json'
+    subfolders: false
+    create: { label: Add an item }
+    view:
+      fields: [photo, name, price, sold]
+      primary: name
+      search: [name, details]
+    fields:
+      - name: photo
+        label: Photo
+        type: image
+        required: true
+        description: Keep customers, prescription labels and paperwork out of the picture. Everyone can see it.
+      - name: name
+        label: Item name
+        type: string
+        required: true
+        options: { maxlength: 60 }
+      - name: price
+        label: Price
+        type: string
+        description: Just the number, like 28 or 34.50. You can also type "2 for $20". Leave blank for no price tag.
+        options: { maxlength: 20 }
+      - name: details
+        label: Short description
+        type: text
+        description: One sentence is plenty. Optional.
+      - name: sold
+        label: Sold out
+        type: boolean
+        default: false
+
+settings:
+  config: false
